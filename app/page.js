@@ -1,9 +1,31 @@
 import { Nav, Footer, AppStoreBadge } from "./components/chrome";
 import { bp } from "./lib/base-path";
 
+// Home-only: canonical + structured data describing the app (schema.org MobileApplication).
+export const metadata = { alternates: { canonical: "/" } };
+
+const APP_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  name: "ShiftKal: Shift Work Calendar",
+  operatingSystem: "iOS",
+  applicationCategory: "ProductivityApplication",
+  url: "https://rota.xboostapp.io/",
+  installUrl: "https://apps.apple.com/us/app/shiftkal-shift-work-calendar/id6784589897",
+  description:
+    "Your whole shift rotation in one place, a reliable wake-up alarm for every shift, and protected sleep in between. For iPhone.",
+  image: "https://rota.xboostapp.io/icon.svg",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  publisher: { "@type": "Organization", name: "Xboost" },
+};
+
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(APP_JSON_LD).replace(/</g, "\\u003c") }}
+      />
       <Nav />
       <main>
         {/* ============================ HERO ============================ */}
