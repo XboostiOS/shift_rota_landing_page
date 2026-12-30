@@ -2,7 +2,7 @@
 // Served at the root of the custom domain rota.xboostapp.io — so no basePath.
 // (A project-page subpath would need basePath/assetPrefix; see git history.)
 const nextConfig = {
-  // Static HTML export → deployable to GitHub Pages.
+  // Static HTML export → served by Cloudflare Pages.
   output: "export",
   // Emit /privacy/ as privacy/index.html so clean URLs work on a static host.
   trailingSlash: true,
