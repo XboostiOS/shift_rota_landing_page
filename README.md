@@ -1,7 +1,7 @@
 # ShiftKal — landing page
 
 Marketing site for **ShiftKal**, served at **https://shift-mate.xboostapp.io**.
-Built with Next.js (App Router) as a **static export** and deployed to GitHub Pages.
+Built with Next.js (App Router) as a **static export** and deployed to Cloudflare Pages.
 
 This lives on its own branch (`web/landing`) — it contains only the website, not
 the iOS app.
@@ -23,16 +23,13 @@ npm run build    # static export → ./out
 
 ## Deploy
 
-Pushing to `web/landing` runs `.github/workflows/deploy.yml`, which builds the
-static site and publishes `./out` to GitHub Pages.
+Hosted on **Cloudflare Pages** (project `shift-rota-landing-page`, custom domain
+`rota.xboostapp.io`). Pushing to `main` builds automatically:
 
-**One-time setup in the repo:**
-
-1. GitHub → **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-2. Add a DNS record so `shift-mate.xboostapp.io` points at GitHub Pages
-   (CNAME → `<user-or-org>.github.io`). The `public/CNAME` file sets the custom
-   domain; keep it as `shift-mate.xboostapp.io`.
-3. Enable **Enforce HTTPS** once the certificate is issued.
+- Build command: `npm run build` · Output: `out` · Env: `NODE_VERSION=20`
+- Every other branch gets a preview URL on `*.shift-rota-landing-page.pages.dev`.
+- `/guides`, `/tools`, `/compare` and `/_seo/*` on this domain are served by the
+  seo-engine Worker (XboostiOS/seo-engine), not by this repo.
 
 ## Before going live — fill these in
 
