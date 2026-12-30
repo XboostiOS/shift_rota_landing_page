@@ -68,6 +68,9 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${display.variable} ${body.variable} ${mono.variable}`}
     >
+      <head>
+        <script defer src="/_seo/t.js" />
+      </head>
       <body>{children}</body>
     </html>
   );
